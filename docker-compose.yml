@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  mysql-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: energy
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./sql/init_schema.sql:/docker-entrypoint-initdb.d/init.sql
+
+  airflow-webserver:
+    image: apache/airflow:2.7.1
+    environment:
+      - _PIP_ADDITIONAL_REQUIREMENTS=pymysql sqlalchemy lightgbm scikit-learn pandas numpy joblib
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./models:/opt/airflow/models
+    command: airflow standalone
