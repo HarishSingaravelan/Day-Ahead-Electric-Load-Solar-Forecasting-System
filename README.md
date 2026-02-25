@@ -34,8 +34,8 @@ Ensure you have the following installed:
 ### 2. Clone the Repository
 
 ```bash
-git clone https://github.com/YourUsername/Day-Ahead-Load-Forecasting.git
-cd Day-Ahead-Load-Forecasting
+git clone https://github.com/HarishSingaravelan/Day-Ahead-Electric-Load-Solar-Forecasting-System.git
+cd Day-Ahead-Electric-Load-Solar-Forecasting-System
 ```
 
 ### 3. Spin Up the Infrastructure
@@ -141,10 +141,6 @@ Day-Ahead-Load-Forecasting/
 
 * [Apache Airflow Documentation](https://airflow.apache.org/docs/)
 * [LightGBM Documentation](https://lightgbm.readthedocs.io/)
-
-## 📄 License
-
-This project is licensed under the MIT License.
 
 ## 👥 Contributing
 
